@@ -5,11 +5,10 @@ import { useTranslation } from 'react-i18next';
 import { Text, TouchableOpacity, View } from 'react-native';
 
 import type { TranscriptionLanguage } from '@/entities/settings';
+import { TRANSCRIPTION_LANGUAGES } from '@/entities/settings';
 import type { Colors } from '@/shared/config';
 import { getColors, useAppTheme } from '@/shared/config';
 import { hapticSelection } from '@/shared/lib';
-
-import { TRANSCRIPTION_LANGUAGES } from '../config/transcriptionLanguageConfig';
 
 type AudioLanguageSelectorProps = {
   value: TranscriptionLanguage;
