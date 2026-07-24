@@ -1,9 +1,9 @@
-/** End of a share-note section: next heading or export footer. */
+/** End of a share-note section: next heading, section marker, or export footer. */
 export const SHARE_NOTE_SECTION_END =
-  /\r?\n(?:## |(?:Создано в Voice Inbox AI|Created with Voice Inbox AI))/i;
+  /\r?\n(?:## |<!--\s*vi:section:|(?:Создано в Voice Inbox AI|Created with Voice Inbox AI))/i;
 
 /** Fixed width for timestamp / speaker label column (px). Inline on `<col>` and `<td>`. */
-export const SHARE_NOTE_EMAIL_TABLE_FIRST_COL_PX = 100;
+export const SHARE_NOTE_EMAIL_TABLE_FIRST_COL_PX = 120;
 
 const TABLE_BLOCK_OPEN = '\n\n§§SHARE_NOTE_TABLE§§\n';
 const TABLE_BLOCK_CLOSE = '\n§§/SHARE_NOTE_TABLE§§\n\n';
@@ -42,7 +42,8 @@ export function buildTwoColumnShareNoteEmailTableHtml(
     'padding:8px 6px 8px 10px',
     'vertical-align:top',
     `width:${w}px`,
-    'white-space:nowrap',
+    'overflow-wrap:break-word',
+    'word-break:break-word',
     'font-weight:600',
     'color:#111827',
     'font-size:14px',
@@ -117,4 +118,26 @@ export function replaceMarkdownSection(
 
   const normalizedBody = transformBody(body);
   return markdown.slice(0, headingEnd) + normalizedBody + tail;
+}
+
+/** Like `replaceMarkdownSection`, but keyed on a stable HTML comment marker (marker is stripped). */
+export function replaceMarkdownSectionByMarker(
+  markdown: string,
+  markerPattern: RegExp,
+  transformBody: (body: string) => string,
+): string | null {
+  const markerMatch = markdown.match(markerPattern);
+  if (!markerMatch || markerMatch.index == null) {
+    return null;
+  }
+
+  const markerEnd = markerMatch.index + markerMatch[0].length;
+  const rest = markdown.slice(markerEnd);
+  const endMatch = rest.match(SHARE_NOTE_SECTION_END);
+  const bodyEnd = endMatch?.index ?? rest.length;
+  const body = rest.slice(0, bodyEnd);
+  const tail = rest.slice(bodyEnd);
+
+  const normalizedBody = transformBody(body);
+  return markdown.slice(0, markerMatch.index) + normalizedBody + tail;
 }
