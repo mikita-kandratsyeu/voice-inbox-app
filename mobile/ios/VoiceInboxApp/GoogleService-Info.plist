@@ -3,17 +3,17 @@
 <plist version="1.0">
 <dict>
 	<key>API_KEY</key>
-	<string>AIzaSyB7p6R_E70iHtBOQqBwTdRcHfoTKqNtyKY</string>
+	<string>YOUR_IOS_GOOGLE_API_KEY</string>
 	<key>GCM_SENDER_ID</key>
-	<string>828265085007</string>
+	<string>YOUR_GCM_SENDER_ID</string>
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
 	<string>com.mkandratsyeu.voiceinboxai</string>
 	<key>PROJECT_ID</key>
-	<string>voice-inbox-ai</string>
+	<string>your-firebase-project-id</string>
 	<key>STORAGE_BUCKET</key>
-	<string>voice-inbox-ai.firebasestorage.app</string>
+	<string>your-firebase-project-id.firebasestorage.app</string>
 	<key>IS_ADS_ENABLED</key>
 	<false></false>
 	<key>IS_ANALYTICS_ENABLED</key>
@@ -25,6 +25,6 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:828265085007:ios:1e2559c39ffa5bdbced23a</string>
+	<string>1:000000000000:ios:0000000000000000000000</string>
 </dict>
 </plist>
